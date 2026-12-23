@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg,#e5f1ff,#ffffff,#eaf3fc);
+    color: #183153;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px #dce5f0;
+}
+
+header h2 {
+    margin: 0;
+    color: #1769aa;
+    font-size: 21px;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 30px 22px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #dce5f0;
+    text-align: center;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg,#1769aa,#73b5ee);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+h1 {
+    color: #1769aa;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #d5e2ef;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    background: #f8fbff;
+}
+
+input:focus {
+    border-color: #1769aa;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-link {
+    display: block;
+    margin-top: 22px;
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back {
+    display: block;
+    margin-top: 18px;
+    color: #718096;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎓 منصة المهندس محمد هاني التعليمية</h2>
+</header>
+
+<div class="container">
+
+    <div class="logo">م هـ</div>
+
+    <h1>أهلاً بعودتك ❤️</h1>
+
+    <p>سجل دخولك وابدأ رحلتك التعليمية</p>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="البريد الإلكتروني"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="كلمة المرور"
+            required
+        >
+
+        <button type="submit">
+            🔐 تسجيل الدخول
+        </button>
+
+    </form>
+
+    <a href="register.html" class="register-link">
+        ليس لديك حساب؟ إنشاء حساب جديد
+    </a>
+
+    <a href="index.html" class="back">
+        العودة للصفحة الرئيسية
+    </a>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("مرحباً بك في منصة المهندس محمد هاني التعليمية ❤️");
+
+    location.href = "student.html";
+});
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    sessionStorage.setItem("isLoggedIn", "true");
+
+    alert("مرحباً بك في منصة المهندس محمد هاني التعليمية ❤️");
+
+    location.href = "student.html";
+});
+</script>
+
+</body>
+</html>

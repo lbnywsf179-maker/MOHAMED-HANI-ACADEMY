@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء حساب جديد</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg,#e5f1ff,#ffffff,#eaf3fc);
+    color: #183153;
+    min-height: 100vh;
+}
+
+header {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px #dce5f0;
+}
+
+header h2 {
+    margin: 0;
+    color: #1769aa;
+    font-size: 21px;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px 22px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #dce5f0;
+    text-align: center;
+}
+
+/* الشعار والصورة الشخصية */
+
+.logo {
+    width: 95px;
+    height: 95px;
+    background: linear-gradient(135deg,#1769aa,#73b5ee);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    border: 4px solid #e5f3ff;
+    box-shadow: 0 5px 15px #d5e8f8;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+h1 {
+    color: #1769aa;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #718096;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid #d5e2ef;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    background: #f8fbff;
+}
+
+input:focus, select:focus {
+    border-color: #1769aa;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.login-link {
+    display: block;
+    margin-top: 22px;
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back {
+    display: block;
+    margin-top: 18px;
+    color: #718096;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎓 منصة المهندس محمد هاني التعليمية</h2>
+</header>
+
+<div class="container">
+
+    <!-- الصورة الشخصية -->
+
+    <div class="logo">
+
+        <span id="logoText">م هـ</span>
+
+        <img id="logoImage"
+        alt="الصورة الشخصية"
+        style="display:none;">
+
+    </div>
+
+    <h1>إنشاء حساب جديد</h1>
+
+    <p>انضم إلينا وابدأ رحلتك التعليمية ❤️</p>
+
+    <form id="registerForm">
+
+        <input type="text" id="name"
+        placeholder="الاسم بالكامل" required>
+
+        <input type="tel" id="phone"
+        placeholder="رقم الهاتف" required>
+
+        <input type="email" id="email"
+        placeholder="البريد الإلكتروني" required>
+
+        <select id="grade" required>
+
+            <option value="">اختر الصف الدراسي</option>
+
+            <option value="الصف الأول الثانوي">
+                الصف الأول الثانوي
+            </option>
+
+            <option value="الصف الثاني باكالوريا">
+                الصف الثاني باكالوريا
+            </option>
+
+            <option value="الصف الثالث الثانوي">
+                الصف الثالث الثانوي
+            </option>
+
+        </select>
+
+        <input type="password" id="password"
+        placeholder="كلمة المرور" required>
+
+        <button type="submit">
+            ✨ إنشاء الحساب
+        </button>
+
+    </form>
+
+    <a href="login.html" class="login-link">
+        لديك حساب بالفعل؟ تسجيل الدخول
+    </a>
+
+    <a href="index.html" class="back">
+        العودة للصفحة الرئيسية
+    </a>
+
+</div>
+
+<script>
+
+/* عرض الصورة الشخصية */
+
+function loadLogoPhoto() {
+
+    const savedPhoto = localStorage.getItem("studentPhoto");
+
+    const logoImage = document.getElementById("logoImage");
+
+    const logoText = document.getElementById("logoText");
+
+    if (savedPhoto) {
+
+        logoImage.onload = function() {
+            logoImage.style.display = "block";
+            logoText.style.display = "none";
+        };
+
+        logoImage.onerror = function() {
+            logoImage.style.display = "none";
+            logoText.style.display = "block";
+        };
+
+        logoImage.src = savedPhoto;
+
+    } else {
+
+        logoImage.style.display = "none";
+        logoText.style.display = "block";
+
+    }
+}
+
+loadLogoPhoto();
+
+window.addEventListener("pageshow", loadLogoPhoto);
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === "studentPhoto") {
+        loadLogoPhoto();
+    }
+
+});
+
+
+/* تسجيل حساب الطالب */
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    localStorage.setItem(
+        "studentName",
+        document.getElementById("name").value
+    );
+
+    localStorage.setItem(
+        "studentPhone",
+        document.getElementById("phone").value
+    );
+
+    localStorage.setItem(
+        "studentEmail",
+        document.getElementById("email").value
+    );
+
+    localStorage.setItem(
+        "studentGrade",
+        document.getElementById("grade").value
+    );
+
+    alert("تم حفظ بياناتك بنجاح ❤️");
+
+    location.href = "student.html";
+
+});
+
+</script>
+
+</body>
+</html>

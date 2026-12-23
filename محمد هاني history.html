@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورس التاريخ</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    background: #f3f7fc;
+    color: #183153;
+}
+
+header {
+    background: white;
+    padding: 25px 12px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #dce5f0;
+}
+
+header h1 {
+    color: #1769aa;
+    font-size: 24px;
+}
+
+header p {
+    color: #718096;
+}
+
+.container {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px #dce5f0;
+}
+
+.card h3 {
+    color: #1769aa;
+}
+
+.card p {
+    color: #52657a;
+    line-height: 1.8;
+}
+
+.watch {
+    display: block;
+    text-align: center;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.empty {
+    text-align: center;
+    line-height: 2;
+    color: #718096;
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #718096;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📜 التاريخ</h1>
+    <p>منصة المهندس محمد هاني التعليمية</p>
+    <p>تعلم التاريخ وافهم الأحداث خطوة بخطوة</p>
+</header>
+
+<div class="container">
+
+    <h2 style="color:#1769aa;">🎓 محاضرات المادة</h2>
+
+    <div id="lessonsList"></div>
+
+    <button onclick="location.href='student.html'">
+        العودة للوحة الطالب
+    </button>
+
+</div>
+
+<script>
+
+let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+
+let list = document.getElementById("lessonsList");
+
+let historyLessons = lessons.filter(function(lesson) {
+    return lesson.subject === "التاريخ";
+});
+
+if (historyLessons.length === 0) {
+
+    list.innerHTML = `
+        <div class="empty">
+            📚 لا توجد محاضرات مضافة حاليًا.<br>
+            سيتم عرض المحاضرات هنا عند إضافتها من لوحة الإدارة.
+        </div>
+    `;
+
+} else {
+
+    historyLessons.forEach(function(lesson, index) {
+
+        let card = document.createElement("div");
+        card.className = "card";
+
+        let title = document.createElement("h3");
+        title.innerText = "📜 " + lesson.title;
+
+        let number = document.createElement("p");
+        number.innerText = "المحاضرة رقم " + (index + 1);
+
+        card.appendChild(title);
+        card.appendChild(number);
+
+        if (lesson.link) {
+
+            let link = document.createElement("a");
+
+            link.href = lesson.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "watch";
+            link.innerText = "▶️ مشاهدة المحاضرة";
+
+            card.appendChild(link);
+
+        } else {
+
+            let message = document.createElement("p");
+            message.innerText = "لم يتم إضافة رابط فيديو لهذه المحاضرة.";
+            card.appendChild(message);
+
+        }
+
+        list.appendChild(card);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

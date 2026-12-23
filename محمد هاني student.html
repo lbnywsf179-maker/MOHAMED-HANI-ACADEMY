@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الطالب | منصة المهندس محمد هاني</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f7fd;
+    color: #183153;
+    padding-bottom: 90px;
+}
+
+/* رأس الصفحة */
+
+header {
+    background: rgba(255,255,255,0.96);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(25,83,140,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #e5eff9;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg,#1264a3,#69c7f3);
+    color: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin-left: 12px;
+    box-shadow: 0 5px 12px rgba(23,105,170,0.2);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.logo span {
+    display: block;
+}
+
+.header-text h1 {
+    font-size: 16px;
+    color: #1769aa;
+    margin: 0 0 6px;
+}
+
+.header-text p {
+    margin: 0;
+    color: #8493a5;
+    font-size: 12px;
+}
+
+/* المحتوى */
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px 17px;
+}
+
+/* واجهة الترحيب */
+
+.welcome {
+    background: linear-gradient(135deg,#104f89,#2189c9,#72c9f2);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 12px 28px rgba(23,105,170,0.2);
+    margin-bottom: 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 50%;
+    top: -85px;
+    right: -50px;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    bottom: -65px;
+    left: -30px;
+}
+
+.welcome > * {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-image {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin: 0 auto 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.default-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: white;
+    color: #1769aa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0 auto 14px;
+    border: 4px solid rgba(255,255,255,0.7);
+}
+
+.welcome .small {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #e4f5ff;
+}
+
+.welcome h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+}
+
+.welcome p {
+    margin: 0;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* عناوين الأقسام */
+
+.section-title {
+    color: #145d98;
+    font-size: 19px;
+    margin: 28px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* المواد التعليمية */
+
+.subjects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.subject {
+    background: white;
+    text-decoration: none;
+    color: #183153;
+    padding: 23px 10px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #e1edf8;
+    box-shadow: 0 5px 16px rgba(30,90,145,0.06);
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.subject:active {
+    transform: scale(0.96);
+    background: #f4faff;
+}
+
+.subject .icon {
+    width: 62px;
+    height: 62px;
+    margin: auto auto 14px;
+    background: linear-gradient(135deg,#eaf5ff,#d7edff);
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+}
+
+.subject h3 {
+    color: #1769aa;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* المحاضرات */
+
+.lessons-box {
+    background: white;
+    padding: 18px;
+    margin-top: 27px;
+    border-radius: 20px;
+    box-shadow: 0 5px 16px rgba(30,90,145,0.06);
+    border: 1px solid #e1edf8;
+    scroll-margin-top: 85px;
+}
+
+.lessons-box .section-title {
+    margin-top: 5px;
+}
+
+.lesson {
+    background: #f4f9ff;
+    border: 1px solid #e0edf9;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 14px;
+}
+
+.lesson strong {
+    color: #1769aa;
+    display: block;
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.lesson p {
+    margin: 5px 0 12px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.lesson a {
+    display: inline-block;
+    background: linear-gradient(135deg,#1769aa,#48a9df);
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.empty {
+    color: #8493a5;
+    text-align: center;
+    line-height: 2;
+    padding: 15px 8px;
+    font-size: 14px;
+}
+
+/* خدمات المنصة */
+
+.menu {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.menu a {
+    background: white;
+    color: #1769aa;
+    text-decoration: none;
+    padding: 17px;
+    border-radius: 15px;
+    border: 1px solid #e1eaf3;
+    box-shadow: 0 4px 13px rgba(30,90,145,0.06);
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.menu a:active {
+    transform: scale(0.98);
+    background: #f3f9ff;
+}
+
+/* تسجيل الخروج */
+
+.logout-btn {
+    width: 100%;
+    background: linear-gradient(135deg,#e74c3c,#f16a5d);
+    color: white;
+    border: none;
+    padding: 17px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+    box-shadow: 0 5px 12px rgba(231,76,60,0.15);
+}
+
+.logout-btn:active {
+    transform: scale(0.97);
+    background: #c0392b;
+}
+
+/* القائمة السفلية */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: rgba(255,255,255,0.97);
+    display: flex;
+    justify-content: space-around;
+    padding: 11px 5px;
+    box-shadow: 0 -4px 18px rgba(25,83,140,0.1);
+    border-radius: 20px 20px 0 0;
+    z-index: 1000;
+    border-top: 1px solid #e7f0f9;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #8292a5;
+    text-align: center;
+    font-size: 12px;
+    flex: 1;
+    transition: 0.2s;
+}
+
+.bottom-nav a span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.bottom-nav a.active {
+    color: #1680bd;
+    font-weight: bold;
+}
+
+/* نهاية الصفحة */
+
+footer {
+    text-align: center;
+    color: #8493a5;
+    font-size: 12px;
+    padding: 25px 12px;
+    line-height: 1.9;
+}
+
+/* الشاشات الصغيرة */
+
+@media (max-width: 360px) {
+
+    .container {
+        padding: 15px 12px;
+    }
+
+    .subjects {
+        gap: 9px;
+    }
+
+    .subject {
+        padding: 18px 7px;
+    }
+
+    .subject h3 {
+        font-size: 13px;
+    }
+
+    .header-text h1 {
+        font-size: 14px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo" id="headerLogo">
+
+        <span id="headerLogoText">م هـ</span>
+
+        <img id="headerProfileImage"
+        alt="صورة الطالب"
+        style="display:none;">
+
+    </div>
+
+    <div class="header-text">
+        <h1>منصة المهندس محمد هاني التعليمية</h1>
+        <p>لوحة الطالب التعليمية</p>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <!-- واجهة الترحيب -->
+
+    <section class="welcome" id="homeSection">
+
+        <img id="profileImage"
+        class="profile-image"
+        alt="صورة الطالب"
+        style="display:none;">
+
+        <div id="defaultAvatar" class="default-avatar">
+            م هـ
+        </div>
+
+        <p class="small">مرحباً بك في منصتك التعليمية 👋</p>
+
+        <h2>
+            أهلاً يا
+            <span id="studentName">طالبنا العزيز</span>
+            ❤️
+        </h2>
+
+        <p>
+            ابدأ رحلتك التعليمية الآن، واجتهد لتحقيق أحلامك والنجاح والتفوق.
+        </p>
+
+    </section>
+
+
+    <!-- المواد التعليمية -->
+
+    <h2 class="section-title">📚 المواد التعليمية</h2>
+
+    <div class="subjects" id="subjects">
+
+        <a href="arabic.html" class="subject">
+            <div class="icon">📖</div>
+            <h3>اللغة العربية</h3>
+        </a>
+
+        <a href="history.html" class="subject">
+            <div class="icon">🏛️</div>
+            <h3>التاريخ</h3>
+        </a>
+
+        <a href="english.html" class="subject">
+            <div class="icon">🌍</div>
+            <h3>اللغة الإنجليزية</h3>
+        </a>
+
+        <a href="programming.html" class="subject">
+            <div class="icon">💻</div>
+            <h3>البرمجة والذكاء الاصطناعي</h3>
+        </a>
+
+    </div>
+
+
+    <!-- أحدث المحاضرات -->
+
+    <div class="lessons-box" id="lessonsSection">
+
+        <h2 class="section-title">🎬 أحدث المحاضرات</h2>
+
+        <div id="recentLessons">
+            <p class="empty">لا توجد محاضرات مضافة حتى الآن.</p>
+        </div>
+
+    </div>
+
+
+    <!-- خدمات المنصة -->
+
+    <h2 class="section-title">⚙️ خدمات المنصة</h2>
+
+    <div class="menu">
+
+        <a href="profile.html">👤 الملف الشخصي</a>
+
+        <a href="about.html">ℹ️ عن المهندس محمد هاني</a>
+
+        <a href="admin.html">⚙️ إدارة المنصة</a>
+
+        <a href="index.html">🏠 العودة للصفحة الرئيسية</a>
+
+        <button onclick="logout()" class="logout-btn">
+            🚪 تسجيل الخروج
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+    جميع الحقوق محفوظة © 2026<br>
+    منصة المهندس محمد هاني التعليمية
+</footer>
+
+
+<!-- القائمة السفلية -->
+
+<nav class="bottom-nav">
+
+    <a href="#homeSection" class="active">
+        <span>🏠</span>
+        الرئيسية
+    </a>
+
+    <a href="#subjects">
+        <span>📚</span>
+        المواد
+    </a>
+
+    <a href="#lessonsSection">
+        <span>🎬</span>
+        المحاضرات
+    </a>
+
+    <a href="profile.html">
+        <span>👤</span>
+        حسابي
+    </a>
+
+</nav>
+
+
+<script>
+
+/* بيانات الطالب */
+
+document.getElementById("studentName").innerText =
+localStorage.getItem("studentName") || "طالبنا العزيز";
+
+
+/* عرض الصورة الشخصية في المكانين */
+
+function loadStudentPhoto() {
+
+    const savedPhoto = localStorage.getItem("studentPhoto");
+
+    const profileImage =
+    document.getElementById("profileImage");
+
+    const defaultAvatar =
+    document.getElementById("defaultAvatar");
+
+    const headerImage =
+    document.getElementById("headerProfileImage");
+
+    const headerText =
+    document.getElementById("headerLogoText");
+
+
+    if (savedPhoto) {
+
+        profileImage.onload = function() {
+
+            profileImage.style.display = "block";
+            defaultAvatar.style.display = "none";
+
+        };
+
+        profileImage.onerror = function() {
+
+            profileImage.style.display = "none";
+            defaultAvatar.style.display = "flex";
+
+        };
+
+
+        headerImage.onload = function() {
+
+            headerImage.style.display = "block";
+            headerText.style.display = "none";
+
+        };
+
+        headerImage.onerror = function() {
+
+            headerImage.style.display = "none";
+            headerText.style.display = "block";
+
+        };
+
+
+        profileImage.src = savedPhoto;
+        headerImage.src = savedPhoto;
+
+    } else {
+
+        profileImage.style.display = "none";
+        defaultAvatar.style.display = "flex";
+
+        headerImage.style.display = "none";
+        headerText.style.display = "block";
+
+    }
+
+}
+
+
+/* تشغيل الصورة */
+
+loadStudentPhoto();
+
+
+/* تحديث الصورة عند العودة للصفحة */
+
+window.addEventListener("pageshow", loadStudentPhoto);
+
+
+/* تحديث الصورة لو تغيرت من صفحة أخرى */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === "studentPhoto") {
+
+        loadStudentPhoto();
+
+    }
+
+});
+
+
+/* المحاضرات */
+
+let lessons = [];
+
+try {
+
+    lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+
+} catch (error) {
+
+    lessons = [];
+
+}
+
+let box = document.getElementById("recentLessons");
+
+if (lessons.length > 0) {
+
+    box.innerHTML = "";
+
+    lessons.slice(-3).reverse().forEach(function(lesson) {
+
+        let item = document.createElement("div");
+
+        item.className = "lesson";
+
+        let title = document.createElement("strong");
+
+        title.innerText = lesson.title || "محاضرة جديدة";
+
+        let subject = document.createElement("p");
+
+        subject.innerText = lesson.subject || "";
+
+        item.appendChild(title);
+
+        item.appendChild(subject);
+
+        if (lesson.link) {
+
+            let link = document.createElement("a");
+
+            link.href = lesson.link;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.innerText = "▶ مشاهدة المحاضرة";
+
+            item.appendChild(link);
+
+        }
+
+        box.appendChild(item);
+
+    });
+
+}
+
+
+/* تسجيل الخروج */
+
+function logout() {
+
+    let confirmLogout = confirm("هل تريد تسجيل الخروج؟");
+
+    if (confirmLogout) {
+
+        sessionStorage.removeItem("isLoggedIn");
+
+        alert("تم تسجيل الخروج بنجاح ❤️");
+
+        window.location.href = "index.html";
+
+    }
+
+}
+
+
+/* القائمة السفلية */
+
+const navLinks = document.querySelectorAll(".bottom-nav a");
+
+navLinks.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
+
+        link.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

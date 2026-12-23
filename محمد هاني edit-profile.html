@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل بيانات الطالب</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg,#e5f1ff,#ffffff,#eaf3fc);
+    color: #183153;
+}
+
+.container {
+    max-width: 500px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px 20px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #dce5f0;
+}
+
+h1 {
+    color: #1769aa;
+    text-align: center;
+    font-size: 25px;
+}
+
+p {
+    text-align: center;
+    color: #718096;
+    line-height: 1.7;
+}
+
+/* الصورة الشخصية */
+
+.photo-box {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.profile-photo {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d9edff;
+    box-shadow: 0 5px 15px #dce5f0;
+}
+
+.default-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#1769aa,#73b5ee);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: auto;
+}
+
+.change-photo {
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    background: #eaf5ff;
+    color: #1769aa;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#photoInput {
+    display: none;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    color: #1769aa;
+    font-weight: bold;
+}
+
+input:not([type="file"]), select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #cbdbea;
+    border-radius: 11px;
+    font-size: 16px;
+    background: #f8fbff;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #1769aa;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(135deg,#1769aa,#49a7df);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.back {
+    background: #718096;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ تعديل بياناتي</h1>
+
+    <p>يمكنك تحديث بياناتك الشخصية وصورتك من هنا ❤️</p>
+
+    <!-- الصورة الشخصية -->
+
+    <div class="photo-box">
+
+        <img id="profileImage"
+        class="profile-photo"
+        style="display:none;"
+        alt="الصورة الشخصية">
+
+        <div id="defaultAvatar" class="default-avatar">
+            م هـ
+        </div>
+
+        <label for="photoInput" class="change-photo">
+            📷 تغيير الصورة الشخصية
+        </label>
+
+        <input type="file"
+        id="photoInput"
+        accept="image/*">
+
+    </div>
+
+    <!-- بيانات الطالب -->
+
+    <form id="editForm">
+
+        <label>الاسم بالكامل</label>
+        <input type="text" id="name" required>
+
+        <label>رقم الهاتف</label>
+        <input type="tel" id="phone" required>
+
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="email" required>
+
+        <label>الصف الدراسي</label>
+
+        <select id="grade" required>
+
+            <option value="">اختر الصف الدراسي</option>
+
+            <option value="الصف الأول الثانوي">
+                الصف الأول الثانوي
+            </option>
+
+            <option value="الصف الثاني باكالوريا">
+                الصف الثاني باكالوريا
+            </option>
+
+            <option value="الصف الثالث الثانوي">
+                الصف الثالث الثانوي
+            </option>
+
+        </select>
+
+        <button type="submit">
+            💾 حفظ التعديلات
+        </button>
+
+    </form>
+
+    <button class="back" onclick="location.href='profile.html'">
+        العودة للملف الشخصي
+    </button>
+
+</div>
+
+<script>
+
+/* تحميل بيانات الطالب */
+
+document.getElementById("name").value =
+localStorage.getItem("studentName") || "";
+
+document.getElementById("phone").value =
+localStorage.getItem("studentPhone") || "";
+
+document.getElementById("email").value =
+localStorage.getItem("studentEmail") || "";
+
+document.getElementById("grade").value =
+localStorage.getItem("studentGrade") || "";
+
+
+/* عرض الصورة الشخصية */
+
+function loadPhoto() {
+
+    const savedPhoto = localStorage.getItem("studentPhoto");
+
+    const image = document.getElementById("profileImage");
+
+    const avatar = document.getElementById("defaultAvatar");
+
+    if (savedPhoto) {
+
+        image.onload = function() {
+            image.style.display = "block";
+            avatar.style.display = "none";
+        };
+
+        image.onerror = function() {
+            image.style.display = "none";
+            avatar.style.display = "flex";
+        };
+
+        image.src = savedPhoto;
+
+    } else {
+
+        image.style.display = "none";
+        avatar.style.display = "flex";
+
+    }
+}
+
+loadPhoto();
+
+
+/* اختيار صورة جديدة */
+
+document.getElementById("photoInput").addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("من فضلك اختر صورة صحيحة.");
+        return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+        alert("حجم الصورة كبير. اختر صورة أقل من 3 ميجابايت.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const imageData = event.target.result;
+
+        localStorage.setItem("studentPhoto", imageData);
+
+        loadPhoto();
+
+        alert("تم تغيير الصورة الشخصية بنجاح ❤️");
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* حفظ التعديلات */
+
+document.getElementById("editForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    localStorage.setItem(
+        "studentName",
+        document.getElementById("name").value
+    );
+
+    localStorage.setItem(
+        "studentPhone",
+        document.getElementById("phone").value
+    );
+
+    localStorage.setItem(
+        "studentEmail",
+        document.getElementById("email").value
+    );
+
+    localStorage.setItem(
+        "studentGrade",
+        document.getElementById("grade").value
+    );
+
+    alert("تم تحديث بياناتك بنجاح ❤️");
+
+    location.href = "profile.html";
+
+});
+
+</script>
+
+</body>
+</html>

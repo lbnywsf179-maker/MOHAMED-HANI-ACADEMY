@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة المنصة</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    background: #f3f7fc;
+    color: #183153;
+}
+
+header {
+    background: white;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #dce5f0;
+}
+
+header h1 {
+    color: #1769aa;
+    font-size: 23px;
+}
+
+.container {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #dce5f0;
+}
+
+h2 {
+    color: #1769aa;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    color: #1769aa;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #f8fbff;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1769aa;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.delete {
+    background: #d9534f;
+    margin-top: 10px;
+}
+
+.lesson {
+    background: #f3f7fc;
+    border: 1px solid #dce7f2;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+}
+
+.lesson strong {
+    color: #1769aa;
+    font-size: 17px;
+}
+
+.lesson p {
+    color: #52657a;
+}
+
+.back {
+    background: #718096;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚙️ إدارة منصة المهندس محمد هاني</h1>
+    <p>لوحة التحكم في المحاضرات التعليمية</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>➕ إضافة محاضرة جديدة</h2>
+
+        <form id="lessonForm">
+
+            <label>عنوان المحاضرة</label>
+            <input type="text" id="title"
+            placeholder="اكتب عنوان المحاضرة" required>
+
+            <label>المادة التعليمية</label>
+            <select id="subject" required>
+                <option value="">اختر المادة</option>
+                <option value="اللغة العربية">اللغة العربية</option>
+                <option value="التاريخ">التاريخ</option>
+                <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                <option value="البرمجة والذكاء الاصطناعي">البرمجة والذكاء الاصطناعي</option>
+            </select>
+
+            <label>رابط فيديو المحاضرة</label>
+            <input type="url" id="link"
+            placeholder="ضع رابط الفيديو هنا">
+
+            <button type="submit">💾 إضافة المحاضرة</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🎬 المحاضرات المضافة</h2>
+
+        <div id="lessonsList"></div>
+
+    </div>
+
+    <button class="back" onclick="location.href='student.html'">
+        🏠 العودة للوحة الطالب
+    </button>
+
+</div>
+
+<script>
+
+// حماية شكلية بكلمة المرور الحالية
+if (sessionStorage.getItem("adminAccess") !== "yes") {
+    let password = prompt("من فضلك أدخل كلمة مرور الإدارة:");
+
+    if (password === "123456") {
+        sessionStorage.setItem("adminAccess", "yes");
+    } else {
+        alert("كلمة المرور غير صحيحة");
+        location.href = "student.html";
+    }
+}
+
+// قراءة المحاضرات
+let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+
+let form = document.getElementById("lessonForm");
+let list = document.getElementById("lessonsList");
+
+// عرض المحاضرات
+function showLessons() {
+
+    list.innerHTML = "";
+
+    if (lessons.length === 0) {
+        list.innerHTML = "<p>لا توجد محاضرات مضافة حتى الآن.</p>";
+        return;
+    }
+
+    lessons.forEach(function(lesson, index) {
+
+        let item = document.createElement("div");
+        item.className = "lesson";
+
+        let title = document.createElement("strong");
+        title.innerText = lesson.title;
+
+        let subject = document.createElement("p");
+        subject.innerText = lesson.subject;
+
+        item.appendChild(title);
+        item.appendChild(subject);
+
+        if (lesson.link) {
+            let link = document.createElement("a");
+            link.href = lesson.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.innerText = "مشاهدة الفيديو";
+            link.style.color = "#1769aa";
+            item.appendChild(link);
+        }
+
+        let deleteButton = document.createElement("button");
+        deleteButton.className = "delete";
+        deleteButton.innerText = "🗑️ حذف المحاضرة";
+
+        deleteButton.onclick = function() {
+
+            if (confirm("هل تريد حذف هذه المحاضرة؟")) {
+
+                lessons.splice(index, 1);
+
+                localStorage.setItem(
+                    "lessons",
+                    JSON.stringify(lessons)
+                );
+
+                showLessons();
+            }
+        };
+
+        item.appendChild(deleteButton);
+        list.appendChild(item);
+
+    });
+}
+
+// إضافة محاضرة
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let lesson = {
+        title: document.getElementById("title").value.trim(),
+        subject: document.getElementById("subject").value,
+        link: document.getElementById("link").value.trim()
+    };
+
+    lessons.push(lesson);
+
+    localStorage.setItem(
+        "lessons",
+        JSON.stringify(lessons)
+    );
+
+    form.reset();
+
+    showLessons();
+
+    alert("تمت إضافة المحاضرة بنجاح ❤️");
+
+});
+
+showLessons();
+
+</script>
+
+</body>
+</html>
